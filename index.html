@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Portofolio Saiful Bahri, S.Kom — Lulusan S1 Sistem Informasi Universitas Semarang. Pengalaman administrasi distribusi, tata usaha, guru TIK & desain grafis, dan pengembangan aplikasi." />
+<link rel="icon" href="data:," />
+<title>Saiful Bahri, S.Kom — Portofolio Sistem Informasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f7f5;
+    --bg-soft:#eef1ee;
+    --surface:#ffffff;
+    --surface-2:#f0f3f1;
+    --ink:#14231f;
+    --ink-2:#3d4f4a;
+    --muted:#687a74;
+    --line:#dde3df;
+    --navy:#12312b;
+    --navy-2:#1a463d;
+    --teal:#0f766e;
+    --teal-bright:#14b8a6;
+    --gold:#c49a3c;
+    --gold-soft:#f3e9d2;
+    --chip:#e6efec;
+    --shadow:0 12px 32px rgba(18,49,43,.08);
+    --shadow-sm:0 4px 14px rgba(18,49,43,.07);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1513;
+      --bg-soft:#111c19;
+      --surface:#15211e;
+      --surface-2:#1a2824;
+      --ink:#eef4f1;
+      --ink-2:#c3d2cc;
+      --muted:#8fa39b;
+      --line:#263832;
+      --navy:#0a1f1b;
+      --navy-2:#12312b;
+      --teal:#2dd4bf;
+      --teal-bright:#2dd4bf;
+      --gold:#d9b45c;
+      --gold-soft:#2a2416;
+      --chip:#1d2f2a;
+      --shadow:0 12px 32px rgba(0,0,0,.35);
+      --shadow-sm:0 4px 14px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+  .brand-mark{
+    width:42px;height:42px;border-radius:12px;flex:none;
+    background:var(--navy);color:#fff;display:grid;place-items:center;
+    font-weight:800;font-size:15px;letter-spacing:.02em;
+  }
+  @media (prefers-color-scheme: dark){.brand-mark{background:var(--teal);color:#06231f}}
+  .brand b{display:block;font-size:15px;line-height:1.2}
+  .brand span{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+  nav.links{display:flex;gap:4px;align-items:center}
+  nav.links a{
+    text-decoration:none;font-size:14px;font-weight:600;color:var(--ink-2);
+    padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;
+  }
+  nav.links a:hover{background:var(--surface-2);color:var(--ink)}
+  .nav-cta{
+    background:var(--navy);color:#fff !important;
+  }
+  .nav-cta:hover{background:var(--navy-2) !important;color:#fff !important}
+  @media (prefers-color-scheme: dark){.nav-cta{background:var(--teal);color:#06231f !important}}
+  .menu-btn{
+    display:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    width:44px;height:44px;border-radius:12px;cursor:pointer;font-size:20px;line-height:1;
+  }
+  @media (max-width:820px){
+    nav.links{display:none;position:absolute;left:16px;right:16px;top:72px;flex-direction:column;align-items:stretch;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--shadow)}
+    nav.links.open{display:flex}
+    nav.links a{justify-content:flex-start}
+    .menu-btn{display:grid;place-items:center}
+    header.nav .wrap{position:relative}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:56px 0 8px}
+  .hero-grid{display:grid;grid-template-columns:1.55fr .95fr;gap:28px;align-items:stretch}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+  .hero-main{
+    background:var(--navy);color:#f2f6f4;border-radius:26px;padding:40px 38px;
+    position:relative;overflow:hidden;
+  }
+  .hero-main::after{
+    content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;
+    border:44px solid rgba(255,255,255,.05);pointer-events:none;
+  }
+  .hero-main::before{
+    content:"";position:absolute;right:36px;bottom:-90px;width:190px;height:190px;border-radius:50%;
+    border:32px solid rgba(196,154,60,.14);pointer-events:none;
+  }
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+    padding:7px 13px;border-radius:999px;position:relative;z-index:1;
+  }
+  .hero-tag i{width:8px;height:8px;border-radius:50%;background:#34d399;display:inline-block;flex:none}
+  .hero h1{font-size:clamp(34px,5.4vw,54px);line-height:1.08;margin:20px 0 6px;font-weight:800;letter-spacing:-.02em;position:relative;z-index:1}
+  .hero h1 .gold{color:var(--gold)}
+  .hero-role{font-size:clamp(17px,2.4vw,21px);font-weight:600;color:#cfe0da;margin:0 0 16px;position:relative;z-index:1}
+  .hero-desc{color:#b9cdc6;max-width:56ch;margin:0 0 26px;position:relative;z-index:1}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15px;
+    padding:12px 20px;border-radius:13px;min-height:48px;border:1px solid transparent;cursor:pointer;
+  }
+  .btn-gold{background:var(--gold);color:#221a05}
+  .btn-gold:hover{filter:brightness(1.07)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .btn-teal{background:var(--navy);color:#fff}
+  .btn-teal:hover{background:var(--navy-2)}
+  @media (prefers-color-scheme: dark){.btn-teal{background:var(--teal);color:#06231f}}
+  .btn-line{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .btn-line:hover{border-color:var(--teal);color:var(--teal)}
+
+  .hero-side{display:flex;flex-direction:column;gap:16px}
+  .id-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow-sm);
+  }
+  .id-top{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+  .avatar{
+    width:64px;height:64px;border-radius:18px;flex:none;display:grid;place-items:center;
+    background:var(--chip);color:var(--teal);font-weight:800;font-size:22px;border:1px solid var(--line);
+  }
+  .id-top b{font-size:18px;display:block;line-height:1.25}
+  .id-top span{font-size:13.5px;color:var(--muted);display:block}
+  .id-rows{display:grid;gap:10px;font-size:14px}
+  .id-rows div{display:flex;gap:10px;align-items:flex-start}
+  .id-rows svg{flex:none;margin-top:3px;color:var(--teal)}
+  .id-rows a{color:var(--teal);font-weight:600;text-decoration:none;word-break:break-all}
+  .id-rows a:hover{text-decoration:underline}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .stat{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;box-shadow:var(--shadow-sm);
+  }
+  .stat b{font-size:30px;line-height:1;display:block;font-weight:800;letter-spacing:-.02em}
+  .stat b em{font-style:normal;color:var(--teal)}
+  .stat span{font-size:13px;color:var(--muted);display:block;margin-top:6px;line-height:1.45}
+
+  /* ---------- Sections ---------- */
+  section.block{padding:52px 0 4px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(24px,3.4vw,32px);margin:0;font-weight:800;letter-spacing:-.015em}
+  .sec-head .no{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--teal);font-weight:500}
+  .sec-sub{color:var(--muted);max-width:68ch;margin:0 0 26px}
+
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr}}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow-sm);
+  }
+  .card p{margin:0 0 14px;color:var(--ink-2)}
+  .card p:last-child{margin-bottom:0}
+  .card p strong{color:var(--ink)}
+  .focus-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .focus-list li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink-2)}
+  .focus-list .ic{
+    width:38px;height:38px;flex:none;border-radius:11px;background:var(--chip);color:var(--teal);
+    display:grid;place-items:center;
+  }
+  .focus-list b{color:var(--ink);display:block;font-size:15px}
+  .card h3{margin:0 0 16px;font-size:17px}
+
+  /* Education */
+  .edu-main{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-sm);
+    padding:30px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;
+  }
+  @media (max-width:760px){.edu-main{grid-template-columns:1fr}}
+  .edu-badge{
+    width:84px;height:84px;border-radius:22px;background:var(--navy);color:#fff;display:grid;place-items:center;text-align:center;
+  }
+  @media (prefers-color-scheme: dark){.edu-badge{background:var(--teal);color:#06231f}}
+  .edu-badge b{font-size:19px;line-height:1.1;display:block}
+  .edu-badge span{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+  .edu-main h3{margin:0 0 4px;font-size:21px}
+  .edu-main .uni{color:var(--teal);font-weight:700;margin:0 0 8px}
+  .edu-main p.desc{color:var(--ink-2);margin:0;font-size:15px}
+  .gpa{text-align:center;background:var(--gold-soft);border-radius:16px;padding:18px 22px}
+  .gpa b{font-size:34px;display:block;line-height:1;color:var(--ink)}
+  .gpa span{font-size:12.5px;color:var(--muted);display:block;margin-top:5px;line-height:1.4}
+  .edu-row{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+  @media (max-width:760px){.edu-row{grid-template-columns:1fr}}
+  .edu-mini{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+  .edu-mini b{display:block;font-size:15.5px}
+  .edu-mini span{font-size:13.5px;color:var(--muted);display:block;margin-top:2px}
+  .edu-mini p{font-size:14px;color:var(--ink-2);margin:8px 0 0}
+
+  /* Timeline */
+  .timeline{position:relative;margin-top:6px}
+  .timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .job{position:relative;padding:0 0 26px 44px}
+  .job:last-child{padding-bottom:4px}
+  .job::before{
+    content:"";position:absolute;left:4px;top:7px;width:16px;height:16px;border-radius:50%;
+    background:var(--surface);border:3px solid var(--teal);
+  }
+  .job:first-child::before{border-color:var(--gold);background:var(--gold)}
+  .job-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+  .job-head h3{margin:0;font-size:18px}
+  .job-head .dur{
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--chip);color:var(--teal);
+    padding:4px 10px;border-radius:999px;font-weight:500;
+  }
+  .job .org{color:var(--teal);font-weight:700;font-size:15px;margin:2px 0 6px}
+  .job p{color:var(--ink-2);margin:0;max-width:72ch;font-size:15px}
+  .job ul{margin:8px 0 0;padding-left:18px;color:var(--ink-2);font-size:15px}
+  .job ul li{margin:3px 0}
+
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media (max-width:760px){.skills-grid{grid-template-columns:1fr}}
+  .skill-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
+  .skill-card h3{margin:0 0 6px;font-size:16.5px;display:flex;align-items:center;gap:10px}
+  .skill-card h3 .ic{width:36px;height:36px;border-radius:10px;background:var(--chip);color:var(--teal);display:grid;place-items:center;flex:none}
+  .skill-card>p{margin:0 0 14px;font-size:14px;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{
+    font-size:13.5px;font-weight:600;background:var(--surface-2);border:1px solid var(--line);
+    padding:7px 12px;border-radius:999px;color:var(--ink-2);
+  }
+  .chips span.hot{background:var(--gold-soft);border-color:transparent;color:var(--ink)}
+
+  /* Projects */
+  .proj-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .proj-filters button{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:inherit;font-size:14px;font-weight:600;
+    padding:9px 16px;border-radius:999px;cursor:pointer;min-height:44px;
+  }
+  .proj-filters button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  @media (prefers-color-scheme: dark){.proj-filters button.active{background:var(--teal);color:#06231f;border-color:var(--teal)}}
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media (max-width:760px){.proj-grid{grid-template-columns:1fr}}
+  .proj{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px;
+  }
+  .proj.hide{display:none}
+  .proj-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .proj h3{margin:0;font-size:17.5px;line-height:1.3}
+  .proj .cat{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:500;white-space:nowrap;
+    background:var(--chip);color:var(--teal);padding:5px 10px;border-radius:999px;
+  }
+  .proj p{margin:0;color:var(--ink-2);font-size:14.5px;flex:1}
+  .proj .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .proj .tags span{font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
+
+  /* Contact */
+  .contact-band{
+    margin:56px 0 0;background:var(--navy);color:#eef4f1;border-radius:26px;padding:38px;
+    display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;position:relative;overflow:hidden;
+  }
+  @media (max-width:820px){.contact-band{grid-template-columns:1fr;padding:30px 24px}}
+  .contact-band::after{content:"";position:absolute;right:-60px;bottom:-90px;width:230px;height:230px;border-radius:50%;border:36px solid rgba(196,154,60,.15);pointer-events:none}
+  .contact-band h2{margin:0 0 10px;font-size:clamp(24px,3.4vw,32px);letter-spacing:-.015em}
+  .contact-band p{margin:0;color:#b9cdc6;max-width:52ch}
+  .contact-actions{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+  .contact-actions .btn{justify-content:center}
+  .btn-white{background:#fff;color:var(--navy)}
+  .copy-note{font-size:13px;color:#9fb8af;text-align:center;min-height:20px;margin:0}
+
+  footer{padding:34px 0 44px;color:var(--muted);font-size:13.5px}
+  .foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+  footer a{color:var(--teal);text-decoration:none;font-weight:600}
+  :focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px;border-radius:6px}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#atas" aria-label="Kembali ke atas">
+      <span class="brand-mark">SB</span>
+      <span><b>Saiful Bahri, S.Kom</b><span>Portofolio Sistem Informasi</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+    <nav class="links" id="navLinks" aria-label="Navigasi utama">
+      <a href="#tentang">Tentang</a>
+      <a href="#pendidikan">Pendidikan</a>
+      <a href="#pengalaman">Pengalaman</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#proyek">Proyek</a>
+      <a class="nav-cta" href="#kontak">Hubungi Saya</a>
+    </nav>
+  </div>
+</header>
+
+<main id="atas">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div class="hero-main">
+        <span class="hero-tag"><i></i> Terbuka untuk peluang kerja</span>
+        <h1>Saiful Bahri, <span class="gold">S.Kom</span></h1>
+        <p class="hero-role">Lulusan Sistem Informasi — Administrasi, IT &amp; Pengembangan Aplikasi</p>
+        <p class="hero-desc">Lulusan S1 Sistem Informasi Universitas Semarang (IPK 3,59) dengan pengalaman kerja 9 tahun lintas bidang: administrasi distribusi, tata usaha sekolah, guru TIK &amp; desain grafis, hingga operasional transportasi. Terbiasa mengelola data dan dokumen secara rapi, sekaligus membangun aplikasi dan sistem yang membuat pekerjaan lebih cepat.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="https://wa.me/628999828285?text=Halo%20Pak%20Saiful%2C%20saya%20melihat%20portofolio%20Sistem%20Informasi%20Anda%20dan%20ingin%20berdiskusi%20lebih%20lanjut." target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+            Chat WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="mailto:hmm.bahri@gmail.com?subject=Portofolio%20Sistem%20Informasi%20—%20Saiful%20Bahri">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            Kirim Email
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="id-card">
+          <div class="id-top">
+            <div class="avatar" aria-hidden="true">SB</div>
+            <div>
+              <b>Saiful Bahri</b>
+              <span>S.Kom — Sistem Informasi</span>
+              <span>Kramat Jati, Jakarta Timur</span>
+            </div>
+          </div>
+          <div class="id-rows">
+            <div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 2z"/></svg>
+              <span>WhatsApp / Telepon: <a href="https://wa.me/628999828285" target="_blank" rel="noopener">0899-9828-285</a></span>
+            </div>
+            <div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              <span>Email: <a href="mailto:hmm.bahri@gmail.com">hmm.bahri@gmail.com</a></span>
+            </div>
+            <div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Kramat Jati, Jakarta Timur</span>
+            </div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>9<em> thn</em></b><span>Total pengalaman kerja di 5 perusahaan &amp; lembaga</span></div>
+          <div class="stat"><b>3,59</b><span>IPK S1 Sistem Informasi — predikat Sangat Memuaskan</span></div>
+          <div class="stat"><b>S<em>.Kom</em></b><span>Gelar Sarjana Komputer — Universitas Semarang, lulus 2014</span></div>
+          <div class="stat"><b>6<em>+</em></b><span>Proyek aplikasi &amp; sistem yang telah dibangun</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TENTANG -->
+  <section class="block wrap" id="tentang">
+    <div class="sec-head"><span class="no">01</span><h2>Tentang Saya</h2></div>
+    <p class="sec-sub">Kombinasi latar belakang sistem informasi dan pengalaman administrasi lapangan — paham alur data, dokumen, dan kebutuhan pengguna sehari-hari.</p>
+    <div class="about-grid">
+      <div class="card">
+        <p>Saya <strong>Saiful Bahri</strong>, lulusan <strong>S1 Sistem Informasi, Universitas Semarang</strong> (2010–2014) dengan IPK 3,59 dan predikat Sangat Memuaskan. Setelah lulus, saya berkarier di berbagai bidang: administrasi distribusi di PT Pigeon, tata usaha dan guru TIK &amp; desain grafis di sekolah Islam terpadu, administrasi di PT Honda Mobilindo Sunter, serta staf onboard di PT Transportasi Jakarta.</p>
+        <p>Pengalaman lintas bidang itu membuat saya terbiasa bekerja dengan <strong>data, dokumen, dan sistem</strong> secara teliti — dari pengelolaan arsip dan surat-menyurat, pengolahan data dengan Microsoft Office, sampai perawatan perangkat dan jaringan komputer sekolah.</p>
+        <p>Di luar pekerjaan utama, saya aktif mengembangkan <strong>aplikasi dan sistem informasi</strong> secara mandiri: aplikasi Android pendeteksi pembayaran, sistem ujian online (CBT), panel otomatisasi trading, dashboard pembayaran, dan konfigurasi jaringan MikroTik.</p>
+      </div>
+      <div class="card">
+        <h3>Fokus &amp; Kekuatan</h3>
+        <ul class="focus-list">
+          <li>
+            <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
+            <span><b>Administrasi &amp; Pengelolaan Data</b>Pengarsipan, pengolahan data, dan pelaporan yang rapi dan tepat waktu.</span>
+          </li>
+          <li>
+            <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+            <span><b>Pengembangan Web &amp; Aplikasi</b>Membangun aplikasi web dan Android yang menjawab kebutuhan nyata pengguna.</span>
+          </li>
+          <li>
+            <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+            <span><b>IT Support &amp; Jaringan</b>Troubleshooting perangkat, instalasi, dan konfigurasi jaringan MikroTik.</span>
+          </li>
+          <li>
+            <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+            <span><b>Komunikasi &amp; Pengajaran</b>Pengalaman mengajar TIK membuat saya mudah menjelaskan hal teknis ke non-teknis.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENDIDIKAN -->
+  <section class="block wrap" id="pendidikan">
+    <div class="sec-head"><span class="no">02</span><h2>Pendidikan</h2></div>
+    <p class="sec-sub">Fondasi keahlian administrasi berbasis sistem dan teknologi informasi.</p>
+
+    <div class="edu-main">
+      <div class="edu-badge"><div><b>S1</b><span>Sisfo</span></div></div>
+      <div>
+        <h3>S1 Sistem Informasi</h3>
+        <p class="uni">Universitas Semarang — 2010 s.d. 2014</p>
+        <p class="desc">Lulus 29 Agustus 2014 dengan gelar <strong>S.Kom</strong>. Mempelajari analisis &amp; perancangan sistem informasi, basis data, pemrograman, dan manajemen proyek TI — bekal utama untuk pekerjaan administrasi modern dan pengembangan aplikasi.</p>
+      </div>
+      <div class="gpa"><b>3,59</b><span>IPK — Predikat<br>Sangat Memuaskan</span></div>
+    </div>
+
+    <div class="edu-row">
+      <div class="edu-mini">
+        <b>Pendidikan Dasar &amp; Menengah</b>
+        <span>SDN Kedung Uter 2 · SMPIT Futuhiyyah · SMAIT Fathul Huda</span>
+        <p>Menempuh pendidikan dasar hingga menengah di sekolah berbasis Islam terpadu — membentuk kedisiplinan dan etos kerja yang saya bawa sampai sekarang.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENGALAMAN -->
+  <section class="block wrap" id="pengalaman">
+    <div class="sec-head"><span class="no">03</span><h2>Pengalaman Kerja</h2></div>
+    <p class="sec-sub">Total 9 tahun pengalaman di perusahaan distribusi, lembaga pendidikan, otomotif, dan transportasi publik.</p>
+
+    <div class="timeline">
+      <article class="job">
+        <div class="job-head"><h3>Admin Distribusi</h3><span class="dur">3 tahun · posisi terakhir</span></div>
+        <p class="org">PT Pigeon</p>
+        <p>Mengelola administrasi distribusi produk: pengolahan data pengiriman dan stok, penyusunan dokumen distribusi, serta koordinasi dengan tim terkait agar alur barang berjalan tepat waktu dan tercatat rapi.</p>
+      </article>
+
+      <article class="job">
+        <div class="job-head"><h3>Guru TIK &amp; Desain Grafis</h3><span class="dur">bagian dari 3 tahun di Al Fityan</span></div>
+        <p class="org">SMPIT Al Fityan</p>
+        <p>Mengajar Teknologi Informasi dan Komunikasi serta desain grafis kepada siswa SMP. Menyusun materi ajar berbasis praktik komputer dan membimbing siswa menggunakan perangkat lunak desain.</p>
+      </article>
+
+      <article class="job">
+        <div class="job-head"><h3>Staff Tata Usaha</h3><span class="dur">bagian dari 3 tahun di Al Fityan</span></div>
+        <p class="org">SMPIT Al Fityan</p>
+        <p>Menangani administrasi sekolah: surat-menyurat, pengarsipan, pendataan siswa dan guru, serta dukungan operasional dan perangkat IT sekolah sehari-hari.</p>
+      </article>
+
+      <article class="job">
+        <div class="job-head"><h3>Staff Tata Usaha</h3><span class="dur">1 tahun</span></div>
+        <p class="org">SMPIT Ibnu Syina</p>
+        <p>Mengelola administrasi dan kearsipan sekolah, pendataan, serta layanan administrasi bagi guru, siswa, dan orang tua.</p>
+      </article>
+
+      <article class="job">
+        <div class="job-head"><h3>Staff Administrasi</h3><span class="dur">1 tahun</span></div>
+        <p class="org">PT Honda Mobilindo Sunter</p>
+        <p>Mendukung pekerjaan administrasi perusahaan otomotif: penginputan dan pengolahan data, pengarsipan dokumen, dan penyusunan laporan rutin.</p>
+      </article>
+
+      <article class="job">
+        <div class="job-head"><h3>Staff Onboard</h3><span class="dur">1 tahun</span></div>
+        <p class="org">PT Transportasi Jakarta (Transjakarta)</p>
+        <p>Bertugas di layanan transportasi publik Jakarta: membantu kelancaran operasional di lapangan dan melayani penumpang secara langsung dengan standar pelayanan yang ditetapkan.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- KEAHLIAN -->
+  <section class="block wrap" id="keahlian">
+    <div class="sec-head"><span class="no">04</span><h2>Keahlian</h2></div>
+    <p class="sec-sub">Perpaduan keahlian administrasi perkantoran dan teknologi informasi — sesuai latar belakang Sistem Informasi.</p>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M16 13H8M16 17H8M10 9H8"/></svg></span> Administrasi &amp; Perkantoran</h3>
+        <p>Inti pekerjaan saya sehari-hari selama bertahun-tahun di perusahaan dan sekolah.</p>
+        <div class="chips">
+          <span class="hot">Microsoft Word</span><span class="hot">Microsoft Excel</span><span class="hot">Microsoft PowerPoint</span>
+          <span>Pengarsipan &amp; Kearsipan</span><span>Surat-menyurat</span><span>Pendataan &amp; Pelaporan</span><span>Administrasi Distribusi</span><span>Tata Usaha Sekolah</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> Web &amp; Pengembangan Aplikasi</h3>
+        <p>Membangun aplikasi web dan Android, termasuk website perpustakaan dan sistem informasi.</p>
+        <div class="chips">
+          <span class="hot">Web Development</span><span>HTML / CSS / JavaScript</span><span>Dreamweaver</span>
+          <span>Website Perpustakaan</span><span>Aplikasi Android</span><span>Analisis &amp; Perancangan Sistem</span><span>Basis Data</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg></span> Jaringan &amp; IT Support</h3>
+        <p>Konfigurasi jaringan untuk rumah, sekolah, dan perusahaan, plus dukungan teknis harian.</p>
+        <div class="chips">
+          <span class="hot">MikroTik RouterOS</span><span>VLAN &amp; Hotspot Voucher</span><span>Segmentasi Jaringan</span>
+          <span>Troubleshooting PC</span><span>Instalasi Perangkat Lunak</span><span>Perawatan Perangkat</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span> Desain &amp; Multimedia</h3>
+        <p>Bekal dari pengalaman mengajar desain grafis dan mengolah konten visual.</p>
+        <div class="chips">
+          <span class="hot">Adobe Photoshop</span><span>Adobe Premiere</span><span>After Effects</span>
+          <span>Desain Grafis</span><span>Kaligrafi</span><span>Pengolahan Foto &amp; Video</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYEK -->
+  <section class="block wrap" id="proyek">
+    <div class="sec-head"><span class="no">05</span><h2>Proyek Pilihan</h2></div>
+    <p class="sec-sub">Aplikasi dan sistem yang saya rancang dan bangun secara mandiri — bukti penerapan ilmu Sistem Informasi di luar pekerjaan formal.</p>
+
+    <div class="proj-filters" role="group" aria-label="Filter proyek">
+      <button type="button" class="active" data-filter="semua">Semua</button>
+      <button type="button" data-filter="aplikasi">Aplikasi &amp; Web</button>
+      <button type="button" data-filter="trading">Trading</button>
+      <button type="button" data-filter="jaringan">Jaringan</button>
+    </div>
+
+    <div class="proj-grid" id="projGrid">
+      <article class="proj" data-cat="aplikasi">
+        <div class="proj-top"><h3>Notifara — Deteksi Pembayaran Otomatis</h3><span class="cat">Android</span></div>
+        <p>Aplikasi Android yang membaca notifikasi pembayaran dari 12 aplikasi (Flip, DANA, bank, e-wallet), lalu meneruskannya ke server billing lewat webhook terstruktur dengan tanda tangan HMAC-SHA256, antrean retry, dan pencocokan pembayaran — membantu merchant mengotomatiskan konfirmasi pembayaran QRIS.</p>
+        <div class="tags"><span>Android</span><span>Webhook</span><span>HMAC-SHA256</span><span>QRIS</span></div>
+      </article>
+
+      <article class="proj" data-cat="aplikasi">
+        <div class="proj-top"><h3>Aplikasi Ujian Online (CBT)</h3><span class="cat">Web App</span></div>
+        <p>Sistem ujian berbasis komputer untuk sekolah: panel admin dan guru, bank soal pilihan ganda &amp; esai, login siswa dengan token, timer dan autosave jawaban, deteksi pindah tab, penilaian otomatis, serta monitoring ujian secara langsung.</p>
+        <div class="tags"><span>Web</span><span>Node.js</span><span>PostgreSQL</span><span>Pendidikan</span></div>
+      </article>
+
+      <article class="proj" data-cat="aplikasi">
+        <div class="proj-top"><h3>Dashboard Pembayaran API Direct</h3><span class="cat">Web App</span></div>
+        <p>Dashboard merchant untuk membuat pembayaran QRIS, virtual account, dan e-wallet melalui API — lengkap dengan playground API, contoh request/response JSON, log callback, dan pengaturan brand serta API key (mode sandbox).</p>
+        <div class="tags"><span>REST API</span><span>QRIS</span><span>Virtual Account</span><span>E-Wallet</span></div>
+      </article>
+
+      <article class="proj" data-cat="trading">
+        <div class="proj-top"><h3>Panel EA MT5 &amp; Dashboard Sinyal</h3><span class="cat">MQL5 · Android</span></div>
+        <p>Expert Advisor untuk MetaTrader 5 dengan panel on-chart: strategi EMA 9/21 crossover + Stochastic + MACD dengan filter tren H4/H1, stop loss 100 pip / take profit 200 pip, dan manajemen risiko break-even &amp; trailing. Dilengkapi aplikasi Android pendamping untuk memantau sinyal.</p>
+        <div class="tags"><span>MQL5</span><span>MetaTrader 5</span><span>XAUUSD</span><span>Otomatisasi</span></div>
+      </article>
+
+      <article class="proj" data-cat="trading">
+        <div class="proj-top"><h3>TradingView Sederhana + Pine Script</h3><span class="cat">Web App</span></div>
+        <p>Aplikasi chart candlestick interaktif XAUUSD &amp; BTCUSD dengan indikator EMA, RSI, MACD, Stochastic, Bollinger Bands, alat gambar garis tren, dan editor Pine Script subset untuk membuat indikator kustom — sarana belajar analisis teknikal multi-timeframe.</p>
+        <div class="tags"><span>JavaScript</span><span>Chart</span><span>Pine Script</span><span>Indikator</span></div>
+      </article>
+
+      <article class="proj" data-cat="jaringan">
+        <div class="proj-top"><h3>Konfigurasi Jaringan MikroTik</h3><span class="cat">RouterOS</span></div>
+        <p>Perancangan dan script konfigurasi RouterOS untuk RB5009 dan RB951Ui: segmentasi 6 jaringan (LAN, CCTV terisolasi, WiFi keluarga/karyawan, tamu dengan hotspot voucher), pembatasan bandwidth per segmen, serta varian WAN DHCP dan PPPoE untuk kebutuhan rumah dan perusahaan.</p>
+        <div class="tags"><span>MikroTik</span><span>VLAN</span><span>Hotspot</span><span>Keamanan Jaringan</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <div class="wrap">
+    <div class="contact-band" id="kontak">
+      <div>
+        <h2>Tertarik bekerja sama?</h2>
+        <p>Saya siap berdiskusi untuk posisi administrasi, tata usaha, IT support, maupun pengembangan aplikasi. Silakan hubungi saya melalui WhatsApp atau email — saya berdomisili di Kramat Jati, Jakarta Timur.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-gold" href="https://wa.me/628999828285?text=Halo%20Pak%20Saiful%2C%20saya%20melihat%20portofolio%20Sistem%20Informasi%20Anda%20dan%20ingin%20berdiskusi%20lebih%20lanjut." target="_blank" rel="noopener">Chat via WhatsApp — 0899-9828-285</a>
+        <a class="btn btn-white" href="mailto:hmm.bahri@gmail.com?subject=Portofolio%20Sistem%20Informasi%20—%20Saiful%20Bahri">Email — hmm.bahri@gmail.com</a>
+        <button class="btn btn-ghost" type="button" id="copyEmailBtn">Salin Alamat Email</button>
+        <p class="copy-note" id="copyNote" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© 2026 Saiful Bahri, S.Kom — Portofolio S1 Sistem Informasi, Universitas Semarang.</span>
+    <span>Kramat Jati, Jakarta Timur · <a href="mailto:hmm.bahri@gmail.com">hmm.bahri@gmail.com</a> · <a href="https://wa.me/628999828285" target="_blank" rel="noopener">WhatsApp</a></span>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var menuBtn = document.getElementById('menuBtn');
+    var navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', function(){
+      var open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.textContent = open ? '✕' : '☰';
+    });
+    navLinks.addEventListener('click', function(e){
+      if (e.target.tagName === 'A') {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded','false');
+        menuBtn.textContent = '☰';
+      }
+    });
+
+    // Project filter
+    var filterBtns = document.querySelectorAll('.proj-filters button');
+    var projects = document.querySelectorAll('#projGrid .proj');
+    filterBtns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        filterBtns.forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        var f = btn.getAttribute('data-filter');
+        projects.forEach(function(p){
+          var show = (f === 'semua') || (p.getAttribute('data-cat') === f);
+          p.classList.toggle('hide', !show);
+        });
+      });
+    });
+
+    // Copy email
+    var copyBtn = document.getElementById('copyEmailBtn');
+    var copyNote = document.getElementById('copyNote');
+    copyBtn.addEventListener('click', function(){
+      var email = 'hmm.bahri@gmail.com';
+      function done(msg){ copyNote.textContent = msg; setTimeout(function(){ copyNote.textContent=''; }, 3500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function(){ done('Email tersalin: ' + email); }, function(){ done('Gagal menyalin — email: ' + email); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = email; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done('Email tersalin: ' + email); }
+        catch(e){ done('Email: ' + email); }
+        document.body.removeChild(ta);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
