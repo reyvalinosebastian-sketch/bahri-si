@@ -539,7 +539,7 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <style>
 #backToTop{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:2px solid #c9a227;background:rgba(20,24,38,.92);color:#f5d76e;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease;z-index:9999}
 #backToTop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
-#backToTop:hover{background:#c9a227;color:#141826}
+@media(hover:hover){#backToTop:hover{background:#c9a227;color:#141826}}
 @media(max-width:640px){#backToTop{right:14px;bottom:14px;width:44px;height:44px}}
 </style>
 <script>
